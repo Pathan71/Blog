@@ -1,0 +1,94 @@
+<style>
+    :root {
+        --premium-gold: #c5a059;
+        --deep-slate: #1a1a1a;
+        --hover-bg: rgba(197, 160, 89, 0.1);
+        --nav-spacing: 8px;
+        --sidebar-radius: 15px;
+    }
+
+    /* Sidebar Container */
+    .custom-sidebar {
+        background: #ffffff !important;
+        border: 1px solid #f0f0f0;
+        border-radius: var(--sidebar-radius);
+        padding: 20px 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        position: sticky;
+        top: 20px;
+    }
+
+    /* Navigation Links */
+    .custom-nav-link {
+        color: var(--deep-slate) !important;
+        font-weight: 500;
+        padding: 12px 20px !important;
+        margin-bottom: var(--nav-spacing);
+        border-radius: 10px !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        letter-spacing: 0.3px;
+        border-left: 3px solid transparent;
+    }
+
+    /* Hover State */
+    .custom-nav-link:hover {
+        background-color: var(--hover-bg) !important;
+        color: var(--premium-gold) !important;
+        transform: translateX(5px);
+    }
+
+    /* Active State (Replacing bg-warning) */
+    .custom-nav-link.active-link {
+        background: var(--deep-slate) !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border-left: 3px solid var(--premium-gold);
+    }
+
+    /* Logout Special Styling */
+    .logout-link {
+        margin-top: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 20px !important;
+        color: #dc3545 !important;
+    }
+
+    .logout-link:hover {
+        background-color: rgba(220, 53, 69, 0.05) !important;
+        color: #a71d2a !important;
+    }
+</style>
+
+<div class="col-md-3">
+    <div class="nav flex-column nav-pills custom-sidebar" aria-orientation="vertical">
+        
+        <a href="{% url 'dashboard' %}" 
+           class="nav-link custom-nav-link {% if '/dashboard/' == request.path %}active-link{% endif %}">
+           Dashboard
+        </a>
+
+        {% if perms.auth.view_user %}
+            <a href="{% url 'users' %}" 
+               class="nav-link custom-nav-link {% if '/users/' in request.path %}active-link{% endif %}">
+               Users
+            </a>
+        {% endif %}
+
+        <a href="{% url 'categories' %}" 
+           class="nav-link custom-nav-link {% if '/categories/' in request.path %}active-link{% endif %}">
+           Categories
+        </a>
+
+        <a href="{% url 'posts' %}" 
+           class="nav-link custom-nav-link {% if '/posts/' in request.path %}active-link{% endif %}">
+           Posts
+        </a>
+
+        <a href="{% url 'logout' %}" class="nav-link custom-nav-link logout-link">
+           Logout
+        </a>
+        
+    </div>
+</div>

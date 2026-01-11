@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+    {% comment %} Left sidebar {% endcomment %}
+    {% comment %} load sidebar {% endcomment %}
+    {% include "dashboard/sidebar.html" %}
+
+    {% comment %} Right side content{% endcomment %}
+    <div class="col-md-9">
+        {% comment %} <span style="
+            display: inline-flex; 
+            align-items: center; 
+            background: rgba(0, 0, 0, 0.03); 
+            padding: 6px 16px; 
+            border-radius: 50px; 
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.85rem;
+            color: #555;
+            letter-spacing: 0.3px;
+            margin-bottom: 15px;
+            ">
+            <span style="
+                height: 8px; 
+                width: 8px; 
+                background-color: #28a745; 
+                border-radius: 50%; 
+                display: inline-block; 
+                margin-right: 10px;
+                box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+            "></span>
+            Logged in as&nbsp;<b style="color: #1a1a1a; font-weight: 700;">{{user}}</b>
+        </span> {% endcomment %}
+        
+        <div class="row mt-5">
+            <div class="col">
+                <div class="card border-default mb-3">
+                    <div class="card-header text-center text-uppercase font-weight-bold">
+                        All Categories
+                    </div>
+                    <div class="card-body text-dark">
+                        <h5 class="cart-title text-center">{{category_count}}</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card border-default mb-3">
+                    <div class="card-header text-center text-uppercase font-weight-bold">
+                        All Posts
+                    </div>
+                    <div class="card-body text-dark">
+                        <h5 class="cart-title text-center">{{blogs_count}}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

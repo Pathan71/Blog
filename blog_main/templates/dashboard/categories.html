@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-box row mt-4">
+    {% comment %} Left sidebar {% endcomment %}
+    {% include "dashboard/sidebar.html" %}
+
+    {% comment %} Right side content {% endcomment %}
+    <div class="col-md-9">
+        <div class="dashboard-header">
+            <h2>All Categories</h2>
+            <a href="{% url 'add_category' %}" class="btn btn-premium">
+                <i class="fa fa-plus mr-2"></i> Add Category
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th width="5%">#</th>
+                        <th width="30%">Category Name</th>
+                        <th width="25%">Created At</th>
+                        <th width="25%">Updated At</th>
+                        <th width="15%" class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat in categories %}
+                    <tr>
+                        <td><span class="text-muted">{{forloop.counter}}</span></td>
+                        <td><span class="cat-name">{{cat.category_name}}</span></td>
+                        <td><small class="text-muted">{{cat.created_at|date:"M d, Y"}}</small></td>
+                        <td><small class="text-muted">{{cat.updated_at|date:"M d, Y"}}</small></td>
+                        <td class="text-right">
+                            <a href="{% url 'edit_category' cat.id %}" class="action-link edit-icon">
+                                <i class="fa fa-edit text-success"></i>
+                            </a>
+                            <span class="text-light mx-1">|</span>
+                            <a href="{% url 'delete_category' cat.id %}" class="action-link delete-icon">
+                                <i class="fa fa-trash text-danger"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">No categories found. Start by adding one.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
